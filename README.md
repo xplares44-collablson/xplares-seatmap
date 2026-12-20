@@ -43,3 +43,9 @@ MIT license. Package publication is disabled via `private: true`. No adoption or
 From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and open http://localhost:8000/demo/. Toggle seats, validate JSON and export normalized records. All sample data is synthetic. GitHub Pages hosting is not required for local use.
 
 CI runs the tests on Node.js 20, 22 and 24.
+
+## Community / Comunidade
+
+- [Contributing / Como contribuir](CONTRIBUTING.md)
+- [Integration examples / Exemplos](examples/README.md)
+- [Report a bug or request a feature](../../issues/new/choose)
