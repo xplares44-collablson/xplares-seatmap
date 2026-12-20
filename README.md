@@ -1,5 +1,7 @@
 # Xplares SeatMap
 
+[Português (Brasil)](README.pt-BR.md) · [CI results](../../actions)
+
 A small, dependency-free JavaScript library for normalizing seat inventory supplied by authorized applications. Version 0.1.0. Node.js 20+.
 
 ## Quick start
@@ -35,3 +37,9 @@ Propose changes with synthetic fixtures, reproducible tests and no private data.
 ## License and status
 
 MIT license. Package publication is disabled via `private: true`. No adoption or external contribution metrics are claimed.
+
+## Interactive demo
+
+From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and open http://localhost:8000/demo/. Toggle seats, validate JSON and export normalized records. All sample data is synthetic. GitHub Pages hosting is not required for local use.
+
+CI runs the tests on Node.js 20, 22 and 24.
