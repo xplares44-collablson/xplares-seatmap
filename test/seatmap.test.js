@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseSeatLabel,normalizeSeatMap,summarizeSeatMap,exportSeatMap} from '../src/index.js';
+const a='Disponível Assento, Fileira A, Número 1';
+const b='Ocupado Cadeirante Assento, Fileira B, Número 2';
+test('standard seat',()=>assert.deepEqual(parseSeatLabel(a),{id:'A1',row:'A',number:1,status:'available',kind:'standard'}));
+test('occupied wheelchair preserves type',()=>assert.equal(parseSeatLabel(b).kind,'wheelchair'));
+for(const [label,kind] of [['Acompanhante','companion'],['Sofá direito','sofa-right'],['Sofá esquerdo','sofa-left']])test(kind,()=>assert.equal(parseSeatLabel('Disponível '+label+' Assento, Fileira A, Número 3').kind,kind));
+test('invalid labels',()=>{for(const x of [null,'', 'Disponível Assento, Fileira A, Número 0','Selecionado Assento, Fileira A, Número 1','x'.repeat(257)])assert.throws(()=>parseSeatLabel(x));});
+test('duplicate normalized IDs',()=>assert.throws(()=>normalizeSeatMap([a,a.replace('1','01')]),/Duplicate/));
+test('invalid structured data',()=>assert.throws(()=>normalizeSeatMap([{row:'A',number:1,status:'unknown',kind:'standard'}])));
+test('statistics',()=>assert.deepEqual(summarizeSeatMap([a,b]),{total:2,available:1,occupied:1,availableWheelchair:0,occupancyRate:0.5}));
+test('empty map',()=>assert.equal(summarizeSeatMap([]).occupancyRate,0));
+test('JSON roundtrip',()=>assert.deepEqual(normalizeSeatMap(JSON.parse(exportSeatMap([a,b]))),normalizeSeatMap([a,b])));
+test('extra fields discarded',()=>assert.equal('secret' in normalizeSeatMap([{row:'A',number:1,status:'available',kind:'standard',secret:'dummy'}])[0],false));
+test('size limit',()=>assert.throws(()=>normalizeSeatMap(Array(10001).fill(a))));
