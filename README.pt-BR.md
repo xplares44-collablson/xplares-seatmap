@@ -28,3 +28,9 @@ Na raiz do projeto, execute `python -m http.server 8000 --bind 127.0.0.1` e abra
 ## Testes e contribuições
 
 Execute `npm test`. Envie contribuições com testes reproduzíveis e dados fictícios. Não inclua dados pessoais ou credenciais. Licença MIT.
+
+## Community / Comunidade
+
+- [Contributing / Como contribuir](CONTRIBUTING.md)
+- [Integration examples / Exemplos](examples/README.md)
+- [Report a bug or request a feature](../../issues/new/choose)
