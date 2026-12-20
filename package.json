@@ -1,0 +1,1 @@
+{"name":"xplares-seatmap","version":"0.1.0","description":"Provider-independent seat map parsing and validation","type":"module","exports":"./src/index.js","files":["src","README.md","LICENSE","SECURITY.md"],"license":"MIT","private":true,"engines":{"node":">=20"},"scripts":{"test":"node --test"}}
